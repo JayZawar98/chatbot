@@ -1,0 +1,192 @@
+/* Chatbot Container Styles */
+
+.chatbot-container {
+    --chatbot-z-index: 9999;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Floating Mode */
+.chatbot-mode-floating {
+    position: fixed;
+    z-index: var(--chatbot-z-index);
+}
+
+.chatbot-position-bottom-right {
+    bottom: 1.5rem;
+    right: 1.5rem;
+}
+
+.chatbot-position-bottom-left {
+    bottom: 1.5rem;
+    left: 1.5rem;
+}
+
+.chatbot-position-top-right {
+    top: 1.5rem;
+    right: 1.5rem;
+}
+
+.chatbot-position-top-left {
+    top: 1.5rem;
+    left: 1.5rem;
+}
+
+/* Toggle Button */
+.chatbot-toggle-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: floatIn 0.5s ease-out;
+}
+
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.chatbot-toggle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5);
+}
+
+.chatbot-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+.chatbot-toggle-btn svg {
+    width: 28px;
+    height: 28px;
+}
+
+.chatbot-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #ef4444;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.125rem 0.375rem;
+    border-radius: 10px;
+    min-width: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+
+/* Floating Window */
+.chatbot-floating-window {
+    width: 380px;
+    height: 600px;
+    max-height: calc(100vh - 8rem);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .chatbot-floating-window {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+
+    .chatbot-toggle-btn {
+        bottom: 1rem;
+        right: 1rem;
+    }
+}
+
+/* Inline Mode */
+.chatbot-mode-inline {
+    width: 100%;
+    height: 600px;
+    max-height: 100%;
+}
+
+/* Fullscreen Mode */
+.chatbot-mode-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--chatbot-z-index);
+}
+
+/* Error Notification */
+.chatbot-error-notification {
+    position: fixed;
+    bottom: 6rem;
+    right: 1.5rem;
+    background: #ef4444;
+    color: white;
+    padding: 0.875rem 1.25rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+    font-size: 0.875rem;
+    max-width: 300px;
+    animation: slideIn 0.3s ease-out;
+    z-index: calc(var(--chatbot-z-index) + 1);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Accessibility */
+.chatbot-toggle-btn:focus-visible,
+.chatbot-close-btn:focus-visible,
+.chatbot-send-btn:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+    .chatbot-container {
+        display: none;
+    }
+}

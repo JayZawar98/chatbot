@@ -1,0 +1,33 @@
+{
+  "name": "reusable-chatbot-module",
+  "version": "1.0.0",
+  "description": "A modular, plug-and-play chatbot system for easy integration across projects",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "demo:analytics": "vite --config demos/analytics-dashboard/vite.config.js",
+    "demo:ecommerce": "vite --config demos/ecommerce/vite.config.js"
+  },
+  "keywords": [
+    "chatbot",
+    "ai",
+    "modular",
+    "reusable",
+    "integration"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "lucide-react": "^0.575.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^3.7.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.0.8"
+  }
+}
